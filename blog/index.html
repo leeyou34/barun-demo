@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>바른컨설팅 블로그 디자인 시안 v1 (제안용)</title>
+<!-- 제안용 시안 v1 (더엔에스홀딩스 AX 솔루션 사업본부, 2026-11-26). 실제 블로그 화면이 아니며, 블로그 화면 틀은 단순화한 모형입니다.
+     색·서체·엠블럼은 홈페이지 시안 v7과 같습니다(명함·배너에서 뽑은 브라운·골드, 육각 '바른' 마크). -->
+<style>
+@font-face{font-family:"Serif KR";src:url("fonts/notoserifkr-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Plex KR";src:url("fonts/plexkr-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex KR";src:url("fonts/plexkr-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex KR";src:url("fonts/plexkr-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex KR";src:url("fonts/plexkr-700.woff2") format("woff2");font-weight:700 800;font-display:swap}
+:root{--night:#1E130A;--brown:#3E2610;--olive:#685020;--gold:#A8894A;--gold-lt:#C49A6C;--gold-dk:#7A5F2E;--ivory:#F2EBDD;--ivory-2:#FAF7F1;--ink:#1D1610;--muted:#6B6158;--line:#E2D8C7;
+  --serif:"Serif KR","Noto Serif KR","Batang",serif;--sans:"Plex KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16.5px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure{margin:0}
+img{max-width:100%;display:block}
+.doc{max-width:1180px;margin:0 auto;padding:0 40px 120px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.doc>h1{font:600 44px/1.3 var(--serif);color:var(--brown);letter-spacing:-.03em;margin-top:56px}
+.doc>.lead{font-size:18px;color:#3B3129;margin-top:16px;max-width:42em}
+.doc h2{font:600 28px/1.35 var(--serif);color:var(--brown);margin-top:88px;padding-top:22px;border-top:2px solid var(--brown)}
+.doc h2+p{margin-top:12px;color:var(--muted);max-width:46em}
+.cap{font-size:13.5px;color:var(--muted);margin-top:10px}
+.ph{display:inline-block;background:#F6E9D2;color:#7A4E12;font:500 .82em/1.4 var(--sans);padding:1px 7px;border-radius:3px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+.two figure img{border:1px solid var(--line)}
+table.t{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
+table.t th,table.t td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+table.t thead th{font:600 14px/1.4 var(--sans);color:var(--muted);border-bottom:1px solid var(--brown)}
+table.t td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.find{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.find li{padding:14px 0;border-bottom:1px solid var(--line)}
+.find b{display:block;font-weight:600}
+.find span{font-size:15px;color:#3B3129}
+
+/* ---------- PC 첫 화면 모형 ---------- */
+.frame{margin-top:30px;border:1px solid #CFC6B6;background:#fff}
+.chrome{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;border-bottom:1px solid #E6E0D4;background:#F7F5F0;font-size:12.5px;color:#8A8177}
+.chrome i{font-style:normal;display:inline-block;padding:2px 9px;border:1px solid #D9D2C4;border-radius:10px;background:#fff}
+.skin{color:var(--ivory);background:radial-gradient(760px 420px at 76% 40%, rgba(168,137,74,.25), transparent 62%),radial-gradient(600px 400px at 4% 120%, rgba(104,80,32,.4), transparent 60%),var(--night)}
+.skin-in{width:966px;max-width:100%;margin:0 auto;position:relative;padding:26px 0 44px;min-height:392px}
+.sk-row{display:flex;justify-content:space-between;align-items:center}
+.sk-brand{display:flex;align-items:center;gap:12px;font:600 22px/1 var(--sans);letter-spacing:.01em}
+.sk-brand img{width:42px}
+.sk-brand small{display:block;font:500 11.5px/1 var(--sans);letter-spacing:.32em;color:var(--gold-lt);margin-bottom:6px}
+.sk-links{display:flex;gap:8px}
+.sk-links span{font:600 13.5px/1 var(--sans);padding:10px 14px;border:1px solid rgba(242,235,221,.4);border-radius:2px}
+.sk-links span.g{background:var(--gold);border-color:var(--gold);color:#1B1207}
+.sk-slogan{font:600 46px/1.32 var(--serif);letter-spacing:-.03em;margin-top:52px}
+.sk-slogan em{font-style:normal;color:var(--gold-lt)}
+.sk-sub{font-size:16.5px;color:#CFC3AF;margin-top:20px}
+.sk-tel{margin-top:26px;font-size:14.5px;color:#B9AC98}
+.sk-tel b{font:600 22px/1 var(--sans);color:#fff;margin:0 16px 0 8px;font-variant-numeric:tabular-nums}
+.sk-emblem{position:absolute;right:6px;top:74px;width:286px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.sk-band{background:linear-gradient(180deg,#B09251 0%,#A8894A 55%,#9C7E42 100%);color:#21160A}
+.sk-band div{width:966px;max-width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.sk-band a{display:block;padding:16px 14px 17px;border-left:1px solid rgba(33,22,10,.18);color:inherit;text-decoration:none}
+.sk-band a:last-child{border-right:1px solid rgba(33,22,10,.18)}
+.sk-band b{display:block;font:600 16.5px/1.3 var(--serif)}
+.sk-band span{display:block;font-size:12px;line-height:1.45;margin-top:4px;color:#3A2A12}
+.pc-body{width:966px;max-width:100%;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:30px 0 36px}
+.side .pic{width:200px;height:200px;background:var(--ivory);display:grid;place-items:center;color:var(--muted);font-size:13px;border:1px solid var(--line)}
+.side h4{font:600 19px/1.3 var(--serif);color:var(--brown);margin-top:14px}
+.side .id{font-size:12.5px;color:var(--muted)}
+.side p.intro{font-size:13.5px;line-height:1.7;color:#3B3129;margin-top:10px}
+.side ul{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:14px}
+.side li{padding:4px 0;display:flex;justify-content:space-between}
+.side li span{color:var(--muted);font-size:12.5px}
+.notice{border:1px solid var(--line);padding:6px 18px}
+.notice p{display:flex;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid #F0EADF}
+.notice p:last-child{border:0}
+.notice b{color:var(--gold-dk);font-weight:600;flex:none}
+.notice time{margin-left:auto;color:var(--muted);font-size:12.5px;flex:none}
+.plist{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.plist article p{font-size:12.5px;color:var(--muted);margin-top:10px}
+.plist article h5{margin:3px 0 0;font:600 15px/1.5 var(--sans)}
+
+/* ---------- 썸네일 ---------- */
+.th{aspect-ratio:1/1;position:relative;display:flex;flex-direction:column;padding:8.5%;overflow:hidden;container-type:inline-size}
+.th .k{font:600 5.2cqw/1 var(--sans);letter-spacing:.02em}
+.th h6{margin:auto 0 0;font:600 10.6cqw/1.34 var(--serif);letter-spacing:-.03em}
+.th .d{font:500 4.6cqw/1.4 var(--sans);margin-top:6%}
+.th .f{display:flex;align-items:center;gap:3%;margin-top:7%;padding-top:5.5%;border-top:1px solid currentColor;font:600 4.3cqw/1 var(--sans)}
+.th .f img{width:9%}
+.th.a{background:radial-gradient(90% 70% at 85% 10%, rgba(168,137,74,.3), transparent 60%),var(--night);color:var(--ivory)}
+.th.a .k,.th.a .d{color:var(--gold-lt)}.th.a .f{border-color:rgba(196,154,108,.5)}
+.th.b{background:var(--ivory);color:var(--brown)}
+.th.b .k,.th.b .d{color:var(--gold-dk)}.th.b .f{border-color:rgba(62,38,16,.35)}
+.th.c{background:linear-gradient(180deg,#B09251,#9C7E42);color:#1E130A}
+.th.c .f{border-color:rgba(30,19,10,.4)}
+.th.d4{background:#fff;color:var(--brown);border:1px solid var(--brown)}
+.th.d4 .k,.th.d4 .d{color:var(--gold-dk)}.th.d4 .f{border-color:var(--line)}
+.ths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px}
+.ths figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+/* ---------- 모바일 모형 ---------- */
+.mrow{display:grid;grid-template-columns:360px minmax(0,1fr);gap:64px;margin-top:30px;align-items:start}
+.phone{width:360px;border:10px solid #1E130A;border-radius:40px;overflow:hidden;background:#fff}
+.mcover{aspect-ratio:1/0.82;position:relative;color:var(--ivory);padding:26px 22px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(300px 220px at 82% 22%, rgba(168,137,74,.32), transparent 62%),var(--night)}
+.mcover img{position:absolute;right:18px;top:22px;width:104px}
+.mcover small{font:500 11px/1 var(--sans);letter-spacing:.3em;color:var(--gold-lt)}
+.mcover b{display:block;font:600 22px/1.2 var(--sans);margin-top:7px}
+.mcover p{font:600 19px/1.45 var(--serif);margin-top:14px;letter-spacing:-.02em}
+.mprof{display:flex;gap:12px;align-items:center;padding:16px 18px 0}
+.mprof .pic{width:52px;height:52px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;font-size:11px;color:var(--muted);flex:none;border:1px solid var(--line)}
+.mprof b{display:block;font:600 16.5px/1.3 var(--sans)}
+.mprof span{font-size:12.5px;color:var(--muted)}
+.mintro{padding:10px 18px 0;font-size:13.5px;line-height:1.65;color:#3B3129}
+.mbtn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px 18px 0}
+.mbtn span{text-align:center;font:600 13px/1 var(--sans);padding:11px 0;border:1px solid var(--line);border-radius:3px}
+.mbtn span.g{background:var(--brown);color:#fff;border-color:var(--brown)}
+.msec{padding:20px 18px 0}
+.msec h5{margin:0;font:600 15px/1.3 var(--sans)}
+.mfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mlist{margin-top:6px}
+.mlist>div{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;padding:12px 0;border-bottom:1px solid #F0EADF;align-items:center}
+.mlist b{display:block;font:600 14px/1.45 var(--sans)}
+.mlist span{font-size:11.5px;color:var(--muted)}
+.mpad{height:22px}
+.mnotes{list-style:none;margin:0;padding:0}
+.mnotes li{padding:14px 0;border-bottom:1px solid var(--line)}
+.mnotes b{display:block;font-weight:600}
+.mnotes span{font-size:15px;color:#3B3129}
+
+/* ---------- 본문 서식 ---------- */
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:30px;align-items:start}
+.post{border:1px solid #CFC6B6;padding:34px 40px 36px;background:#fff}
+.post .cat{font-size:13px;color:var(--muted)}
+.post h3{font:600 27px/1.4 var(--sans);letter-spacing:-.02em;margin-top:6px}
+.post .by{font-size:13px;color:var(--muted);margin-top:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.post .thumb{width:46%;margin-top:22px}
+.sum{margin-top:22px;border-left:3px solid var(--gold);background:var(--ivory-2);padding:14px 18px}
+.sum b{display:block;font:600 14px/1.4 var(--sans);color:var(--gold-dk);margin-bottom:6px}
+.sum li{font-size:15px;line-height:1.65}
+.sum ol{margin:0;padding-left:18px}
+.post h4{font:600 19px/1.4 var(--sans);color:var(--brown);margin-top:28px;padding-left:12px;border-left:4px solid var(--brown)}
+.post p.bd{font-size:15.5px;line-height:1.9;color:#2E261F;margin-top:12px}
+.post .gray{height:11px;background:#EEE9DF;border-radius:2px;margin-top:11px}
+.post .gray.s{width:62%}
+.law{margin-top:24px;border:1px solid var(--line);padding:12px 16px;font-size:13.5px;line-height:1.65;color:#3B3129}
+.law b{color:var(--brown)}
+.sign{display:flex;gap:12px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sign .pic{width:46px;height:46px;border-radius:50%;background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center;font-size:10.5px;color:var(--muted);flex:none}
+.sign b{display:block;font:600 15px/1.3 var(--sans)}
+.sign span{font-size:12.5px;color:var(--muted)}
+.tail{margin-top:22px;color:var(--ivory);background:radial-gradient(420px 260px at 88% 30%, rgba(168,137,74,.28), transparent 62%),var(--night);padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.tail .b{display:flex;align-items:center;gap:10px;font:600 17px/1 var(--sans)}
+.tail .b img{width:30px}
+.tail .b small{display:block;font:500 9.5px/1 var(--sans);letter-spacing:.3em;color:var(--gold-lt);margin-bottom:5px}
+.tail p{font-size:13px;color:#CFC3AF;margin-top:12px;line-height:1.6}
+.tail p b{color:#fff;font:600 19px/1 var(--sans);margin-right:10px;font-variant-numeric:tabular-nums}
+.tail .btns{display:grid;gap:6px}
+.tail .btns span{font:600 12.5px/1 var(--sans);padding:10px 14px;border:1px solid rgba(242,235,221,.4);border-radius:2px;text-align:center;white-space:nowrap}
+.tail .btns span.g{background:var(--gold);border-color:var(--gold);color:#1B1207}
+@media (max-width:1100px){.two,.prow,.mrow{grid-template-columns:1fr}.ths{grid-template-columns:repeat(2,1fr)}.find{grid-template-columns:1fr}.sk-emblem{display:none}.sk-band div{grid-template-columns:repeat(3,1fr)}.pc-body{grid-template-columns:1fr;padding:24px 20px}.skin-in{padding:22px 20px 36px}.plist{grid-template-columns:1fr 1fr}}
+.th.mk{padding:0;display:grid;place-items:center}.th.mk img{width:44%}
+.plist article p{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.doc{padding:0 18px 80px}.doc>h1{font-size:32px}.doc h2{font-size:23px;margin-top:64px}.phone{width:100%;max-width:360px}.mrow{gap:28px}.post{padding:22px 18px 24px}.post .thumb{width:70%}.tail{grid-template-columns:1fr}.ths{gap:12px}.plist{grid-template-columns:1fr}table.t{font-size:14px}table.t th,table.t td{padding-right:8px}}
+@media print{.doc{padding:0;max-width:none}.doc h2{break-after:avoid}.frame,.post,.phone,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <p class="top"><span>노무법인 바른컨설팅 블로그 디자인 시안 v1 (제안용)</span><span>ⓒ 2026 더엔에스홀딩스(주) AX 솔루션 사업본부. 제안 검토용 시연판이며, 화면·문구·코드의 복제와 사용을 금합니다.</span></p>
+  <h1>블로그 '성수역 노무사' 디자인 시안</h1>
+  <p class="lead">2017년부터 쌓인 글 324편은 그대로 두고, 첫 화면과 글의 겉모습을 홈페이지 시안과 같은 색·서체·마크로 맞추는 안입니다. 화면 틀은 블로그를 단순화한 모형이며, 문구는 모두 안입니다. <span class="ph">노무사님 확인</span></p>
+
+  <h2>1. 지금 블로그에서 확인한 것</h2>
+  <p>2026년 11월 25~26일에 글 목록 전체와 컴퓨터 화면을 확인한 내용입니다. 방문 통계는 저희가 볼 수 없어 넣지 않았습니다.</p>
+  <ul class="find">
+    <li><b>글 324편, 이웃 2,792명</b><span>2017년 7월 21일 첫 글부터 2026년 11월 25일 글까지 9년 넘게 이어졌습니다.</span></li>
+    <li><b>첫 화면과 명함의 마크가 다름</b><span>첫 화면에는 기둥 모양 로고와 법봉 사진이, 명함과 글 속 주요업무 카드에는 육각 '바른' 마크가 쓰입니다.</span></li>
+    <li><b>배너의 전화번호 표기</b><span>'TEL. 02-2039-7143 / 02-6499-3978'로 적혀 있는데, 뒤 번호는 명함에 팩스로 적힌 번호입니다.</span></li>
+    <li><b>배너 여섯 메뉴 가운데 네 곳은 글이 0~1편</b><span>노동사건 1편, 아웃소싱 0편, 자료실 1편, 법인소개 1편. 글은 일반정보.기타 160편, 기업자문 92편, 컨설팅 63편에 모여 있습니다(11월 25일 323편 기준).</span></li>
+    <li><b>공지 네 건은 2020~2024년 글</b><span>취업규칙과 근로계약서 해설 세 건, 상담 안내 한 건. 상담 방법(전화, 카카오톡, 오시는 길)을 한곳에 모은 공지는 없습니다.</span></li>
+    <li><b>글 끝의 안내</b><span>2026년 6월 1일 글에는 주요업무 카드 사진, 지도, 해시태그가 붙어 있습니다. 누르면 전화나 카카오톡으로 이어지는 자리는 보이지 않았습니다.</span></li>
+  </ul>
+  <div class="two">
+    <figure><img src="assets/now_pc.jpg" alt="지금 블로그 첫 화면: 법봉과 책 사진 위에 슬로건과 전화번호, 아래에 사진 타일 여섯 개"><figcaption class="cap">지금 첫 화면 (2026-11-26 화면)</figcaption></figure>
+    <figure><img src="assets/now_post.jpg" alt="지금 글 본문: 가운데 정렬한 짧은 줄과 형광 표시, 검은 테두리의 주요업무 카드 사진"><figcaption class="cap">지금 글 본문과 끝부분 (2026-06-01 글)</figcaption></figure>
+  </div>
+
+  <h2>2. 컴퓨터 첫 화면</h2>
+  <p>슬로건은 지금 배너와 명함 뒷면의 문장 그대로입니다. 여섯 메뉴도 지금 그대로 두고, 사진 대신 한 줄 설명을 붙였습니다. 홈페이지 시안의 첫 화면과 금색 띠를 그대로 가져와, 블로그에서 홈페이지로 넘어가도 같은 곳으로 보입니다.</p>
+  <div class="frame" id="shot-pc">
+    <div class="chrome"><span>블로그 화면 모형 (컴퓨터)</span><span><i>프롤로그</i> <i>블로그</i></span></div>
+    <div class="skin">
+      <div class="skin-in">
+        <div class="sk-row">
+          <div class="sk-brand"><img src="assets/mark.svg" alt=""><span><small>노무법인</small>바른컨설팅</span></div>
+          <div class="sk-links"><span>홈페이지</span><span>오시는 길</span><span class="g">카카오톡 상담</span></div>
+        </div>
+        <h3 class="sk-slogan">기업인사관리,<br><em>바른컨설팅</em>과 함께하면<br>방법이 생깁니다.</h3>
+        <p class="sk-sub">사업주와 근로자가 자주 묻는 노동법, 바뀌는 제도를 풀어 씁니다.</p>
+        <p class="sk-tel">상담<b>02-2039-7143</b>성수역 2번 출구, 성수아카데미타워 628호</p>
+        <img class="sk-emblem" src="assets/emblem-gold.webp" alt="육각 '바른' 마크 엠블럼">
+      </div>
+      <nav class="sk-band" aria-label="블로그 메뉴"><div>
+        <a><b>기업자문</b><span>근로계약, 취업규칙, 임금·근로시간</span></a>
+        <a><b>노동사건</b><span>부당해고, 임금체불, 대지급금</span></a>
+        <a><b>아웃소싱</b><span>급여 계산, 4대보험 신고</span></a>
+        <a><b>컨설팅</b><span>규정정비, 노사관계, 정부지원금</span></a>
+        <a><b>자료실</b><span>개정 해설, 시행일</span></a>
+        <a><b>법인소개</b><span>구성원, 오시는 길</span></a>
+      </div></nav>
+    </div>
+    <div class="pc-body">
+      <div class="side">
+        <div class="pic">프로필 사진 자리</div>
+        <h4>성수역 노무사</h4><p class="id">barunhrd</p>
+        <p class="intro">서울 성수동 노무법인 바른컨설팅의 블로그입니다. 근로계약·취업규칙·임금, 부당해고·임금체불을 다룹니다. 상담 02-2039-7143</p>
+        <ul><li>기업자문</li><li>노동사건</li><li>아웃소싱</li><li>컨설팅</li><li>자료실</li><li>법인소개</li></ul>
+      </div>
+      <div>
+        <div class="notice">
+          <p><b>공지</b>상담 안내: 전화, 카카오톡, 오시는 길<time>새로 쓸 글</time></p>
+          <p><b>공지</b>근로계약서 작성시 유의해야 할 점-(1)필수적 기재사항<time>2022. 9. 5.</time></p>
+          <p><b>공지</b>취업규칙의 필수적 기재사항과 신고<time>2020. 11. 2.</time></p>
+        </div>
+        <div class="plist">
+          <article><div class="th a"><span class="k">기업자문</span><h6>직장 내 괴롭힘<br>예방교육,<br>해야 할까요?</h6><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사</span></div><p>2026. 11. 25. 기업자문</p><h5>직장 내 괴롭힘 예방교육, 해야 할까요?</h5></article>
+          <article><div class="th b"><span class="k">개정 해설</span><h6>괴롭힘 조사,<br>사용자는<br>빠집니다</h6><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사</span></div><p>2026. 11. 2. 자료실</p><h5>직장 내 괴롭힘 '셀프조사' 금지! 2026년 고용노동부 매뉴얼 개정</h5></article>
+          <article><div class="th b"><span class="k">개정 해설</span><h6>근로감독관,<br>검사의 수사지휘를<br>받지 않는다</h6><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사</span></div><p>2026. 10. 12. 자료실</p><h5>근로감독관, 이제 검사의 수사지휘를 받지 않는다</h5></article>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">글 제목과 날짜는 실제 블로그 글이고, 분류는 6번 안을 적용한 모습입니다(개정 해설 두 편은 지금 기업자문 분류에 있습니다). 상단 그림은 스킨 배경으로 올리고, 메뉴와 버튼 자리에는 누를 수 있는 투명 위젯을 겹칩니다. 스킨·위젯 규격은 네이버 공식 안내에서 수치를 찾지 못해 제작 때 설정 화면에서 확인합니다.</p>
+
+  <h2>3. 휴대폰 첫 화면</h2>
+  <p>휴대폰에서는 컴퓨터용 첫 화면 그림 대신 커버와 프로필이 보여, 커버와 소개글을 따로 맞춥니다(제작 때 설정 화면에서 확인). 휴대폰과 컴퓨터 가운데 어느 쪽 방문이 많은지는 블로그 통계에서 볼 수 있고, 휴대폰이 많으면 이쪽부터 적용합니다.</p>
+  <div class="mrow">
+    <div class="phone" id="shot-m">
+      <div class="mcover" id="shot-cover"><img src="assets/emblem-gold.webp" alt=""><small>노무법인</small><b>바른컨설팅</b><p>기업인사관리,<br>바른컨설팅과 함께하면<br>방법이 생깁니다.</p></div>
+      <div class="mprof"><span class="pic">사진</span><div><b>성수역 노무사</b><span>노무법인 바른컨설팅, 이웃 2,792</span></div></div>
+      <p class="mintro">서울 성수동 노무법인 바른컨설팅의 블로그입니다. 근로계약·취업규칙·임금, 부당해고·임금체불을 다룹니다.</p>
+      <div class="mbtn"><span class="g">전화 상담</span><span>카카오톡</span><span>홈페이지</span></div>
+      <div class="msec"><h5>대표글</h5>
+        <div class="mfeat">
+          <div class="th a"><span class="k">기업자문</span><h6>괴롭힘<br>예방교육,<br>해야 할까요?</h6></div>
+          <div class="th b"><span class="k">개정 해설</span><h6>근로감독관<br>수사지휘<br>폐지</h6></div>
+          <div class="th c"><span class="k">노동사건</span><h6>부당해고<br>구제신청<br>방법</h6></div>
+        </div>
+      </div>
+      <div class="msec"><h5>최근 글</h5>
+        <div class="mlist">
+          <div><p><b>직장 내 괴롭힘 예방교육, 해야 할까요?</b><span>2026. 11. 25. 기업자문</span></p><div class="th a mk"><img src="assets/mark.svg" alt=""></div></div>
+          <div><p><b>직장 내 괴롭힘 '셀프조사' 금지! 2026년 고용노동부 매뉴얼 개정</b><span>2026. 11. 2. 자료실</span></p><div class="th b mk"><img src="assets/mark.svg" alt=""></div></div>
+        </div>
+      </div>
+      <div class="mpad"></div>
+    </div>
+    <ul class="mnotes">
+      <li><b>커버</b><span>엠블럼과 슬로건. 지금 배너의 문장을 그대로 씁니다.</span></li>
+      <li><b>블로그 이름</b><span>지금은 '근로계약서 - 바른컨설팅'입니다. 법인 이름이 먼저 보이도록 '노무법인 바른컨설팅'으로 바꾸는 안입니다. 별명 '성수역 노무사'는 그대로 둡니다.</span></li>
+      <li><b>소개글</b><span>지금은 직함 다섯 줄, 주요업무 네 줄, 전화번호 순서입니다. 무엇을 다루는 블로그인지 한두 문장을 맨 앞에 두고 직함은 그 뒤에 두는 안입니다.</span></li>
+      <li><b>프로필 사진</b><span>지금 사진을 그대로 둡니다.</span></li>
+      <li><b>대표글</b><span>노무사님이 고른 세 편을 위에 둡니다. 썸네일은 아래 4번 서식을 씁니다.</span></li>
+      <li><b>바로가기</b><span>전화, 카카오톡, 홈페이지. 휴대폰 블로그 홈에 넣을 수 있는 자리와 개수는 제작 때 설정 화면에서 확인합니다.</span></li>
+    </ul>
+  </div>
+
+  <h2>4. 글 썸네일 서식</h2>
+  <p>사진을 찾거나 만들지 않고 제목만 바꿔 쓰는 정사각형 서식 네 가지입니다. 목록에서 같은 블로그의 글로 보이고, 어느 메뉴의 글인지 색으로 구별됩니다.</p>
+  <div class="ths" id="shot-th">
+    <figure><div class="th a" id="th1"><span class="k">기업자문</span><h6>직장 내 괴롭힘<br>예방교육,<br>해야 할까요?</h6><span class="d">2026. 11. 25.</span><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사, 노무법인 바른컨설팅</span></div><figcaption>기업자문, 아웃소싱: 사업주에게 쓰는 글</figcaption></figure>
+    <figure><div class="th b" id="th2"><span class="k">개정 해설</span><h6>근로감독관,<br>검사의 수사지휘를<br>받지 않는다</h6><span class="d">2026. 10. 2. 시행</span><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사, 노무법인 바른컨설팅</span></div><figcaption>자료실: 개정 해설. 날짜 자리에 시행일</figcaption></figure>
+    <figure><div class="th c" id="th3"><span class="k">노동사건</span><h6>부당해고<br>구제신청,<br>방법과 대응</h6><span class="d">2024. 9. 16.</span><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사, 노무법인 바른컨설팅</span></div><figcaption>노동사건: 근로자에게 쓰는 글</figcaption></figure>
+    <figure><div class="th d4" id="th4"><span class="k">컨설팅</span><h6>유연근무제 도입,<br>지원금 제도<br>알아보기</h6><span class="d">2026. 6. 17.</span><span class="f"><img src="assets/mark.svg" alt="">성수역 노무사, 노무법인 바른컨설팅</span></div><figcaption>컨설팅, 법인소개: 지원금, 안내</figcaption></figure>
+  </div>
+  <p class="cap">네 장 모두 실제 글의 제목을 줄여 넣은 예시입니다. 1080×1080 그림 파일을 함께 드립니다.</p>
+
+  <h2>5. 글 본문 서식</h2>
+  <p>왼쪽이 서식 안입니다. 글 내용은 바꾸지 않고 순서와 겉모습만 정합니다. 예시는 11월 2일 글의 제목이며, 요약 세 줄은 홈페이지 시안의 개정 해설과 같은 내용입니다. 작성 노무사 이름은 자리 표시입니다.</p>
+  <div class="prow">
+    <div class="post" id="shot-post">
+      <p class="cat">자료실</p>
+      <h3>직장 내 괴롭힘 '셀프조사' 금지! 2026년 고용노동부 매뉴얼 개정</h3>
+      <p class="by">성수역 노무사, 2026. 11. 2.</p>
+      <div class="thumb th b"><span class="k">개정 해설</span><h6>괴롭힘 조사,<br>사용자는<br>빠집니다</h6><span class="d">2026. 7. 2. 개정</span></div>
+      <div class="sum"><b>세 줄 요약</b><ol>
+        <li>고용노동부가 2026년 7월 2일 직장 내 괴롭힘 예방·대응 매뉴얼을 개정했습니다.</li>
+        <li>사용자가 행위자로 신고되면 조사에서 배제합니다.</li>
+        <li>모든 사건에 외부 조사가 의무가 된 것은 아닙니다.</li></ol></div>
+      <h4>무엇이 바뀌었나</h4>
+      <div class="gray"></div><div class="gray"></div><div class="gray s"></div>
+      <h4>회사가 준비할 것</h4>
+      <div class="gray"></div><div class="gray s"></div>
+      <p class="law"><b>근거</b> 고용노동부 보도자료(2026-07-02), 근로기준법 제76조의3<br><b>기준일</b> 2026-11-02</p>
+      <div class="sign"><span class="pic">사진</span><div><b>작성 노무사 이름, 공인노무사</b><span>노무법인 바른컨설팅, 작성 2026. 11. 2.</span></div></div>
+      <div class="tail" id="shot-tail">
+        <div><div class="b"><img src="assets/mark.svg" alt=""><span><small>노무법인</small>바른컨설팅</span></div>
+          <p><b>02-2039-7143</b>성수역 2번 출구, 성수아카데미타워 628호</p></div>
+        <div class="btns"><span class="g">카카오톡 상담</span><span>홈페이지</span><span>오시는 길</span></div>
+      </div>
+    </div>
+    <div>
+      <table class="t">
+        <thead><tr><th>자리</th><th>지금</th><th>서식 안</th></tr></thead>
+        <tbody>
+          <tr><td>글 머리</td><td>인사말과 본문이 바로 이어짐</td><td>대표 이미지와 세 줄 요약</td></tr>
+          <tr><td>본문</td><td>가운데 정렬, 짧은 줄바꿈, 형광 표시(6월 1일 글)</td><td>왼쪽 정렬 문단과 소제목</td></tr>
+          <tr><td>근거</td><td>글마다 다름</td><td>법령·발표 자료와 기준일을 한 칸에</td></tr>
+          <tr><td>쓴 사람</td><td>별명 '성수역 노무사'</td><td>작성 노무사 이름과 작성일</td></tr>
+          <tr><td>글 끝</td><td>주요업무 카드 사진, 지도, 해시태그</td><td>연락 카드 한 장(전화, 카카오톡, 홈페이지, 오시는 길). 지도와 해시태그는 그대로</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:14px">연락 카드는 그림 한 장으로 만들어 글마다 붙입니다. 편집기의 서식 저장 기능을 쓰면 매번 새로 만들지 않아도 됩니다(기능 위치는 제작 때 확인).</p>
+    </div>
+  </div>
+
+  <h2>6. 분류</h2>
+  <p>분류를 새로 만들지 않습니다. 배너와 홈페이지 메뉴에 이미 있는 여섯 분류를 그대로 쓰고, 새 글을 맞는 곳에 올리는 안입니다.</p>
+  <table class="t">
+    <thead><tr><th>분류</th><th>지금 글 수</th><th>앞으로 담는 글</th></tr></thead>
+    <tbody>
+      <tr><td>기업자문</td><td class="n">92</td><td>사업주에게 쓰는 글. 근로계약, 취업규칙, 임금·근로시간, 괴롭힘 대응</td></tr>
+      <tr><td>노동사건</td><td class="n">1</td><td>근로자에게 쓰는 글. 부당해고, 임금체불, 실업급여, 산재</td></tr>
+      <tr><td>아웃소싱</td><td class="n">0</td><td>급여 계산, 4대보험 신고</td></tr>
+      <tr><td>컨설팅</td><td class="n">63</td><td>규정정비, 노사관계, 정부지원금</td></tr>
+      <tr><td>자료실</td><td class="n">1</td><td>개정 해설. 시행일과 근거를 적는 글</td></tr>
+      <tr><td>법인소개</td><td class="n">1</td><td>구성원, 상담 안내, 오시는 길</td></tr>
+      <tr><td>일반정보.기타</td><td class="n">160</td><td>새 글은 올리지 않음. 옛 글은 그대로 두거나 맞는 분류로 옮김</td></tr>
+      <tr><td>게시판, 인사노무</td><td class="n">3, 2</td><td>그대로 둠</td></tr>
+      <tr><td>[블챌] 주간일기 챌린지</td><td class="n">0</td><td>숨김</td></tr>
+    </tbody>
+  </table>
+  <ul class="find" style="margin-top:8px">
+    <li><b>홈페이지와 이어지는 분류</b><span>홈페이지 시안의 '블로그 새 글'은 기업자문, 노동사건, 자료실 분류의 글을 자동으로 보여 줍니다. 어느 분류를 보일지는 바꿀 수 있습니다.</span></li>
+    <li><b>옛 글 옮기기는 선택</b><span>일반정보.기타 160편 가운데 제목에 해고, 임금체불, 실업급여, 산재, 퇴직금이 들어간 글이 69편입니다. 노동사건으로 옮기면 그 메뉴가 채워집니다. 글 주소에는 글 번호만 들어가고 분류는 들어가지 않습니다. 옮길 글 목록은 저희가 드립니다.</span></li>
+  </ul>
+  <p class="cap">글 수는 2026-11-25에 모은 323편 기준입니다. 11월 25일 밤에 기업자문 글 한 편이 더 올라와 지금은 324편입니다.</p>
+
+  <h2>7. 글 기준 (안)</h2>
+  <p>블로그와 홈페이지의 글이 같은 기준으로 보이도록 맞추는 안입니다. 정하시는 대로 서식에 넣습니다.</p>
+  <table class="t">
+    <thead><tr><th>항목</th><th>기준 안</th></tr></thead>
+    <tbody>
+      <tr><td>다루는 주제</td><td>노동법과 인사노무. 누구에게 쓰는 글인지(사업주, 근로자) 글 머리에 밝힘</td></tr>
+      <tr><td>분류</td><td>여섯 분류 가운데 한 곳</td></tr>
+      <tr><td>말투</td><td>'합니다' 말투. 2017~2021년 글의 말투입니다</td></tr>
+      <tr><td>제목</td><td>주제를 앞에 둠. 지역 이름을 넣을지는 블로그 통계의 유입 검색어를 보고 정함</td></tr>
+      <tr><td>근거</td><td>법령 조문, 정부 발표, 시행일. 글 끝 근거 칸에 기준일과 함께</td></tr>
+      <tr><td>쓴 사람</td><td>작성 노무사 이름과 작성일</td></tr>
+      <tr><td>상담 사례와 후기</td><td>의뢰인이 동의한 실제 사례만 싣고, 누구인지 알 수 있는 내용은 지우며, 누가 쓴 글인지 밝힘</td></tr>
+      <tr><td>발행</td><td>횟수는 노무사님 여력에 맞춰 정함. 법이 바뀌는 달을 먼저</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. 적용 순서</h2>
+  <table class="t">
+    <thead><tr><th>순서</th><th>할 일</th><th>누가</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>배너 전화번호 표기, 블로그 이름, 소개글, 상담 안내 공지</td><td>노무사님 결정, 적용은 블로그 관리 화면에서</td></tr>
+      <tr><td class="n">2</td><td>휴대폰 커버와 프로필, 대표글 세 편</td><td>그림은 저희, 설정은 블로그 관리 화면에서</td></tr>
+      <tr><td class="n">3</td><td>썸네일 네 가지와 글 끝 연락 카드, 본문 서식</td><td>저희가 서식 파일로 드림</td></tr>
+      <tr><td class="n">4</td><td>컴퓨터 첫 화면 스킨과 메뉴 위젯</td><td>저희 제작, 규격은 설정 화면에서 확인</td></tr>
+      <tr><td class="n">5</td><td>분류와 글 기준 적용, 옛 글 옮기기(선택)</td><td>노무사님 결정 뒤 새 글부터. 옮길 글 목록은 저희가 드림</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">블로그에 로그인해서 하는 설정은 노무사님 쪽에서 하십니다. 저희는 그림과 서식, 순서 안내를 드립니다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 74" width="640" height="740">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9B77E"/><stop offset=".45" stop-color="#B8925A"/><stop offset=".7" stop-color="#C9A46B"/><stop offset="1" stop-color="#94703F"/>
+    </linearGradient>
+    <clipPath id="in"><polygon points="32,3.1 61.3,20.0 61.3,54.0 32,70.9 2.7,54.0 2.7,20.0"/></clipPath>
+  </defs>
+  <polygon points="32,0 64,18.47 64,55.43 32,73.9 0,55.43 0,18.47" fill="url(#g)"/>
+  <polygon points="32,2.4 61.9,19.65 61.9,54.25 32,71.5 2.1,54.25 2.1,19.65" fill="none" stroke="#fff" stroke-width=".8"/>
+  <g clip-path="url(#in)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M28.8,0 V74"/>
+    <path d="M6.6,16.5 V38.6 H22.8 M22.8,0 V38.6 M6.6,28 H22.8"/>
+    <path d="M28.8,26.8 H61.4 V33.4 H40.5"/>
+    <path d="M64,39 H34.3 V44.8 H59.5"/>
+    <path d="M0,50.8 H64"/>
+    <path d="M33.8,53.3 C35.6,58.8 40,62.4 48.5,64.4"/>
+  </g>
+</svg>
