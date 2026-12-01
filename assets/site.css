@@ -542,3 +542,8 @@ html:not(.chk-on):not(.chk-print) .chk-t{opacity:.4;pointer-events:none}
   .print-head b{font:600 12pt var(--serif)}
   .print-foot{margin-top:6pt;border-top:1px solid #000;padding-top:4pt;font-size:8pt}
 }
+
+/* v8: 언어 전환 */
+.lang{font:600 14px/1 var(--sans);color:#E9DFCF;text-decoration:none;padding:9px 12px;border:1px solid rgba(196,154,108,.45);border-radius:2px;white-space:nowrap}
+.lang:hover{border-color:var(--gold-lt);color:#fff}
+@media (max-width:640px){.lang{padding:8px 10px}}
